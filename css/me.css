@@ -1,0 +1,195 @@
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap");
+
+:root {
+   --ink: #14213d;
+   --teal: #0e7c86;
+   --teal-soft: #d5ecee;
+   --amber: #f6a821;
+   --page: #e9f3f4;
+   --card: #ffffff;
+   --text: #2c3a52;
+}
+
+* {
+   box-sizing: border-box;
+}
+
+body {
+   margin: 0;
+   min-height: 100vh;
+   font-family: "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+   color: var(--text);
+   line-height: 1.7;
+   background-color: var(--page);
+   /* hiasan latar belakang: bulatan lembut + corak titik */
+   background-image:
+      radial-gradient(circle at 12% 18%, rgba(246, 168, 33, 0.28) 0, rgba(246, 168, 33, 0) 220px),
+      radial-gradient(circle at 90% 80%, rgba(14, 124, 134, 0.25) 0, rgba(14, 124, 134, 0) 280px),
+      radial-gradient(rgba(20, 33, 61, 0.09) 1.2px, transparent 1.2px);
+   background-size: auto, auto, 22px 22px;
+   background-attachment: fixed;
+}
+
+/* ===== MENU ===== */
+.menu {
+   position: sticky;
+   top: 14px;
+   z-index: 10;
+   display: flex;
+   justify-content: center;
+   flex-wrap: wrap;
+   gap: 6px;
+   width: fit-content;
+   max-width: calc(100% - 24px);
+   margin: 18px auto 0;
+   padding: 8px;
+   background: var(--ink);
+   border-radius: 999px;
+   border-bottom: 4px solid var(--amber);
+   box-shadow: 0 10px 28px rgba(20, 33, 61, 0.28);
+}
+
+.menu a {
+   padding: 10px 22px;
+   color: #e8eefc;
+   font-size: 0.95rem;
+   font-weight: 500;
+   text-decoration: none;
+   border-radius: 999px;
+   transition: background-color 0.2s, color 0.2s, transform 0.2s;
+}
+
+.menu a:hover {
+   background: var(--teal);
+   color: #ffffff;
+   transform: translateY(-2px);
+}
+
+.menu a.active {
+   background: var(--amber);
+   color: var(--ink);
+   font-weight: 800;
+}
+
+.menu a:focus-visible {
+   outline: 3px solid var(--amber);
+   outline-offset: 2px;
+}
+
+/* ===== KANDUNGAN ===== */
+.container {
+   position: relative;
+   max-width: 760px;
+   margin: 48px auto 60px;
+   padding: 70px 40px 44px;
+   background: var(--card);
+   border-radius: 28px;
+   text-align: center;
+   box-shadow: 0 18px 50px rgba(20, 33, 61, 0.14);
+   overflow: hidden;
+}
+
+/* jalur hiasan di atas kad */
+.container::before {
+   content: "";
+   position: absolute;
+   top: 0;
+   left: 0;
+   right: 0;
+   height: 120px;
+   background: linear-gradient(120deg, var(--ink) 0%, var(--teal) 100%);
+}
+
+/* bulatan hiasan pada jalur */
+.container::after {
+   content: "";
+   position: absolute;
+   top: -40px;
+   right: -30px;
+   width: 150px;
+   height: 150px;
+   border-radius: 50%;
+   background: var(--amber);
+   opacity: 0.85;
+}
+
+.container > * {
+   position: relative;
+   z-index: 1;
+}
+
+.image {
+   margin-top: -30px;
+}
+
+.image img {
+   width: 190px;
+   height: 190px;
+   object-fit: cover;
+   border-radius: 50%;
+   border: 6px solid var(--card);
+   box-shadow: 0 0 0 5px var(--amber), 0 12px 28px rgba(20, 33, 61, 0.3);
+}
+
+h1 {
+   margin: 26px 0 6px;
+   font-size: clamp(1.4rem, 4vw, 2rem);
+   font-weight: 800;
+   line-height: 1.25;
+   color: var(--ink);
+}
+
+h2 {
+   display: inline-block;
+   margin: 0 0 24px;
+   padding: 6px 18px;
+   font-size: 1rem;
+   font-weight: 500;
+   color: var(--teal);
+   background: var(--teal-soft);
+   border-radius: 999px;
+}
+
+p {
+   max-width: 62ch;
+   margin: 0 auto;
+   padding: 20px 24px;
+   text-align: center;
+   background: #f6fafa;
+   border-left: 5px solid var(--amber);
+   border-radius: 0 16px 16px 0;
+   font-family: Tahoma;
+}
+
+/* ===== TELEFON ===== */
+@media (max-width: 600px) {
+   .menu {
+      border-radius: 24px;
+      gap: 4px;
+   }
+
+   .menu a {
+      padding: 8px 14px;
+      font-size: 0.85rem;
+   }
+
+   .container {
+      margin: 32px 12px 40px;
+      padding: 60px 20px 30px;
+   }
+
+   .image img {
+      width: 150px;
+      height: 150px;
+   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+   .menu a {
+      transition: none;
+   }
+
+   .menu a:hover {
+      transform: none;
+   }
+}

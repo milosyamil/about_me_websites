@@ -1,0 +1,140 @@
+/* education.css - load AFTER me.css */
+
+/* Title sits on the gradient banner */
+.container {
+   padding-top: 36px;
+}
+
+.container h1 {
+   margin: 0 0 44px;
+   color: #ffffff;
+}
+
+/* ===== TIMELINE ===== */
+.timeline {
+   position: relative;
+   max-width: 620px;
+   margin: 36px auto 0;
+   padding-left: 38px;
+   text-align: left;
+}
+
+/* vertical line */
+.timeline::before {
+   content: "";
+   position: absolute;
+   top: 8px;
+   bottom: 8px;
+   left: 11px;
+   width: 4px;
+   border-radius: 4px;
+   background: linear-gradient(to bottom, var(--teal-soft), var(--teal));
+}
+
+.item {
+   position: relative;
+   margin-bottom: 26px;
+}
+
+.item:last-child {
+   margin-bottom: 0;
+}
+
+/* dot on the line */
+.item::before {
+   content: "";
+   position: absolute;
+   top: 22px;
+   left: -38px;
+   width: 26px;
+   height: 26px;
+   box-sizing: border-box;
+   border-radius: 50%;
+   background: var(--card);
+   border: 5px solid var(--teal);
+}
+
+.item.current::before {
+   border-color: var(--amber);
+   background: var(--amber);
+   box-shadow: 0 0 0 6px rgba(246, 168, 33, 0.3);
+}
+
+/* ===== CARD ===== */
+.card {
+   padding: 20px 24px 22px;
+   background: #f6fafa;
+   border-left: 5px solid var(--teal);
+   border-radius: 0 16px 16px 0;
+   transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.item.current .card {
+   background: #fff8ea;
+   border-left-color: var(--amber);
+}
+
+.card:hover {
+   transform: translateX(4px);
+   box-shadow: 0 10px 24px rgba(20, 33, 61, 0.12);
+}
+
+.level {
+   display: inline-block;
+   margin-bottom: 8px;
+   padding: 3px 12px;
+   font-size: 0.8rem;
+   font-weight: 700;
+   color: var(--teal);
+   background: var(--teal-soft);
+   border-radius: 999px;
+}
+
+.item.current .level {
+   color: var(--ink);
+   background: var(--amber);
+}
+
+.card h3 {
+   margin: 0 0 6px;
+   font-size: 1.2rem;
+   font-weight: 800;
+   line-height: 1.3;
+   color: var(--ink);
+}
+
+/* reset the paragraph style inherited from me.css */
+.card p {
+   max-width: none;
+   margin: 0;
+   padding: 0;
+   background: none;
+   border: 0;
+   border-radius: 0;
+   font-size: 0.97rem;
+}
+
+/* ===== PHONE ===== */
+@media (max-width: 600px) {
+   .timeline {
+      padding-left: 34px;
+   }
+
+   .card {
+      padding: 16px 16px 18px;
+   }
+
+   .card h3 {
+      font-size: 1.05rem;
+   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+   .card {
+      transition: none;
+   }
+
+   .card:hover {
+      transform: none;
+   }
+}

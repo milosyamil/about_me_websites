@@ -1,0 +1,127 @@
+/* contact.css - load AFTER me.css */
+
+/* Title sits on the gradient banner */
+.container {
+   padding-top: 36px;
+}
+
+.container h1 {
+   margin: 0 0 44px;
+   color: #ffffff;
+}
+
+/* ===== CONTACT LIST ===== */
+.contacts {
+   display: flex;
+   flex-direction: column;
+   gap: 16px;
+   max-width: 520px;
+   margin: 36px auto 0;
+}
+
+.contact {
+   display: flex;
+   align-items: center;
+   gap: 18px;
+   padding: 16px 22px;
+   text-align: left;
+   text-decoration: none;
+   color: var(--ink);
+   background: #f6fafa;
+   border-left: 5px solid var(--teal);
+   border-radius: 0 16px 16px 0;
+   transition: transform 0.2s, box-shadow 0.2s, background-color 0.2s, border-color 0.2s;
+}
+
+.contact:hover {
+   transform: translateX(6px);
+   background: #fff8ea;
+   border-left-color: var(--amber);
+   box-shadow: 0 10px 24px rgba(20, 33, 61, 0.14);
+}
+
+.contact:focus-visible {
+   outline: 3px solid var(--amber);
+   outline-offset: 3px;
+}
+
+/* ===== ICON ===== */
+.icon {
+   flex: 0 0 52px;
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   width: 52px;
+   height: 52px;
+   background: var(--ink);
+   border-radius: 50%;
+   transition: background-color 0.2s;
+}
+
+.contact:hover .icon {
+   background: var(--teal);
+}
+
+.icon svg {
+   width: 26px;
+   height: 26px;
+   fill: none;
+   stroke: var(--amber);
+   stroke-width: 1.8;
+   stroke-linecap: round;
+   stroke-linejoin: round;
+}
+
+.icon svg .dot {
+   fill: var(--amber);
+   stroke: none;
+}
+
+/* ===== TEXT ===== */
+.info {
+   display: flex;
+   flex-direction: column;
+   min-width: 0;
+}
+
+.label {
+   font-size: 0.85rem;
+   font-weight: 500;
+   color: var(--teal);
+}
+
+.value {
+   font-size: 1.1rem;
+   font-weight: 800;
+   line-height: 1.35;
+   overflow-wrap: anywhere;
+}
+
+/* ===== PHONE ===== */
+@media (max-width: 600px) {
+   .contact {
+      gap: 14px;
+      padding: 14px 16px;
+   }
+
+   .icon {
+      flex-basis: 46px;
+      width: 46px;
+      height: 46px;
+   }
+
+   .value {
+      font-size: 1rem;
+   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+   .contact,
+   .icon {
+      transition: none;
+   }
+
+   .contact:hover {
+      transform: none;
+   }
+}
